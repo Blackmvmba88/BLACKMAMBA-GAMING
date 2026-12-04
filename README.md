@@ -1,0 +1,73 @@
+# BLACKMAMBA GAMING
+
+Genesis v0.1.0 · Entertainment & Gaming Technologies
+Una iniciativa de BlackMamba Corp para desarrollar videojuegos originales y tecnología comercial de entretenimiento digital. Mercado inicial previsto: México. Licencia propietaria pendiente de formalización.
+
+Genesis incluye un portal, cuentas sintéticas, Mamba Reflex, clasificación, historial de créditos y métricas administrativas. Los créditos son gratuitos, no comprables, no transferibles y sin valor monetario. Consulta la [propuesta original](docs/genesis.md) para conocer el modelo comercial y el roadmap completo.
+
+## Arranque local
+
+Requisitos: PostgreSQL 16, Python 3.13 con uv, y Node 24 con npm. Ejecuta todo desde la raíz del repositorio.
+
+Arranca una instancia de PostgreSQL de desarrollo en el puerto 55432. Con una instancia existente, crea la base y adapta la URL en el comando de la API.
+
+```sh
+createdb -h 127.0.0.1 -p 55432 blackmamba_gaming
+```
+
+Como opción, Docker Compose prepara esa base y conserva su volumen. Usa esta opción como alternativa a la instancia anterior.
+
+```sh
+docker compose -f infra/compose.yml up -d
+export DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:55432/blackmamba_gaming
+```
+
+En la terminal de la API, usa la URL anterior si ejecutaste Compose. Con PostgreSQL local y el rol del usuario actual, la URL de `.env.example` es el valor predeterminado. Las variables se leen del entorno del proceso.
+
+```sh
+cd apps/api
+uv sync --locked --python 3.13
+uv run --locked alembic upgrade head
+GENESIS_DEMO=1 uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+En otra terminal:
+
+```sh
+cd apps/web
+npm ci
+npm run dev
+```
+
+Abre [la demo local](http://127.0.0.1:5173). En Perfil entra como `jugador` con `reflejos-demo`. Abre Mamba Reflex, completa las cinco rondas y consulta Créditos. Para ver las métricas, cierra sesión y entra como `admin` con `panel-demo`. Se emiten cinco créditos por partida completada, independientemente del resultado.
+
+## Validación
+
+Para las pruebas API, prepara una base desechable llamada `blackmamba_gaming_test` en la misma instancia. La prueba de integración limpia sus tablas de demo.
+
+```sh
+createdb -h 127.0.0.1 -p 55432 blackmamba_gaming_test
+cd apps/api
+export DATABASE_URL=postgresql+psycopg://localhost:55432/blackmamba_gaming_test
+uv run --locked alembic upgrade head
+uv run --locked alembic check
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest -q
+```
+
+Con la API de demo activa y desde `apps/web`:
+
+```sh
+npm run lint
+npm run build
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
+
+## Estado del sprint
+
+- [Arquitectura](docs/architecture.md) y [decisión de diseño](docs/decisions/0001-monolito-modular.md)
+- [Reglas de la demo y límites operativos](docs/compliance.md)
+- [Seguridad](SECURITY.md) e [informe de validación](docs/validation.md)
