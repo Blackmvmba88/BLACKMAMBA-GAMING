@@ -5,6 +5,47 @@ Una iniciativa de BlackMamba Corp para desarrollar videojuegos originales y tecn
 
 Genesis incluye un portal, cuentas sintéticas, Mamba Reflex, clasificación, historial de créditos y métricas administrativas. Los créditos son gratuitos, no comprables, no transferibles y sin valor monetario. Consulta la [propuesta original](docs/genesis.md) para conocer el modelo comercial y el roadmap completo.
 
+## Universo Genesis — roadmap creativo (propuesto)
+
+Prioridad actual: diversión, piezas 3D, movimiento, física arcade y acabado audiovisual. Genesis v0.1 conserva el portal y Mamba Reflex. Los siguientes módulos son propuestas, no implementaciones verificadas.
+
+| Juego | Dirección creativa |
+| --- | --- |
+| Mamba Racing | Carreras principalmente de asfalto, deportivos y competición; algunos circuitos dirt/rally y camionetas robustas |
+| Mamba Monster | Juego independiente de Monster Trucks, obstáculos, saltos y acrobacias |
+| Mamba Garage | Diseño, pintura y configuración de vehículos |
+| Mamba Track Builder | Editor de circuitos, rampas, terrenos y escenarios |
+| Mamba Arena | Acción arcade ficticia con escenarios y vehículos opcionales; futuro |
+| Mamba Moto | Investigación opcional de inclinación, postura del piloto, cámara y control; sin compromiso de lanzamiento |
+
+### Laboratorio de piezas, movimiento y efectos
+
+- **Asset Lab:** chasis, carrocerías, ruedas, rines, dirección, suspensión, frenos, luces y accesorios independientes. Pivotes, escalas, ejes, colisionadores y niveles de detalle coherentes. Evaluar GLB/glTF.
+- **Motion Lab:** rotación de ruedas según velocidad, dirección delantera, compresión y rebote de suspensión, transferencia visual de peso, balanceo, aceleración, frenado, saltos y aterrizajes. Separar animación visual de simulación.
+- **Physics Lab:** agarre por superficie, tracción, deslizamiento lateral, derrape progresivo y recuperación. Parámetros por vehículo, paso fijo de simulación e interpolación visual.
+- **FX Lab:** humo de neumáticos según deslizamiento, polvo en tierra, huellas de derrape, bruma, partículas, reflejos, sombras y luces de freno. Limitar partículas y reutilizar emisores.
+- **Audio Lab:** motor según RPM y carga, cambios de marcha, rechinido según deslizamiento, rodadura por superficie, viento, suspensión e impactos virtuales. Música original de BlackMamba RECORDS con derechos verificados; sin publicación automática.
+- **Camera & Controls:** seguimiento suave, cámaras baja y elevada, teclado y mando, sensibilidad configurable, HUD de velocidad, vueltas y cronómetro, opción de movimiento reducido.
+- **Escenarios:** pista inicial de asfalto con curvas, rectas y zona de derrape; tierra secundaria para comparar agarre. Monster Truck tendrá terrenos propios.
+- **Arquitectura:** evaluar módulos compartidos de vehículos, superficies, física, audio y partículas, manteniendo reglas y mapas independientes. No sustituir el stack existente sin prototipo comparativo.
+
+### Orden de desarrollo y aceptación
+
+| Etapa | Entregable | Criterio propuesto |
+| --- | --- | --- |
+| A | Vehículo modular y pista de pruebas | Escala, pivotes y colisiones correctos |
+| B | Dirección, suspensión y derrape | Maniobras reproducibles a distintas tasas de render |
+| C | Humo, polvo, huellas, bruma y sonido | Efectos sincronizados con eventos físicos y sin acumulación ilimitada |
+| D | Carrera arcade de asfalto | Partida completa con vueltas, cronómetro y controles consistentes |
+| E | Garage y editor de pistas | Activos exportables y reutilizables |
+| F | Monster Truck independiente | Saltos, aterrizajes y obstáculos con física propia |
+
+Medir FPS, tiempo de cuadro, memoria, latencia de control y estabilidad en el equipo de referencia. Objetivo provisional: 60 FPS en escritorio con calidad ajustable; no es un resultado medido. Conservar escenas reproducibles y registrar regresiones. Usar activos originales o con derechos verificados.
+
+### Comercialización — fase futura
+
+Evaluar acceso gratuito limitado, membresía premium sin ventajas competitivas compradas, venta de juegos, licencias B2B/white label y servicios de integración. Formalizar licencia propietaria, derechos de activos y revisar visibilidad del repositorio, demanda, costos y condiciones jurídicas antes de comercializar. Precios y cobros pendientes. Mantener créditos gratuitos sin valor monetario; no activar pagos, apuestas ni premios monetarios, ni realizar gastos o despliegues comerciales sin autorización.
+
 ## Arranque local
 
 Requisitos: PostgreSQL 16, Python 3.13 con uv, y Node 24 con npm. Ejecuta todo desde la raíz del repositorio.
