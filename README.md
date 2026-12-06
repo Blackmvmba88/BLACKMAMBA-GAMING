@@ -54,6 +54,30 @@ Usa flechas o WASD para acelerar, frenar y girar. Espacio cambia el agarre para
 derrapar. En una pantalla táctil puedes mantener pulsados varios controles a la vez.
 El tiempo comienza al pulsar **Iniciar tramo**. Salirse del camino reduce la velocidad.
 
+### Multijugador en línea
+
+Admite salas de 2 a 8 pilotos. El anfitrión crea la sala y comparte el enlace o
+el código. El servidor sincroniza la salida, simula los vehículos y publica la
+clasificación. Al terminar se puede correr una revancha con la misma sala.
+
+Desde `apps/web` con Node 24:
+
+```sh
+npm ci
+npm run build
+npm run rally
+```
+
+Abre [Mamba Rally](http://127.0.0.1:4188/?juego=rally), elige **Multijugador en
+línea** y crea una sala. Para invitar desde otra red, ambos pilotos deben abrir
+el mismo origen HTTPS que apunte al puerto 4188. El servidor de rally entrega el
+juego y las rutas de sala sin depender de Genesis API ni PostgreSQL. Las salas
+viven en memoria en una sola instancia y se cierran cuando queda vacía.
+
+Para trabajar desde el catálogo con Vite, conserva el servidor de rally activo
+en otra terminal. Vite envía las rutas de sala a `RALLY_ORIGIN` o al puerto 4188
+por defecto. La carrera dura como máximo tres minutos tras la salida.
+
 ## Validación
 
 Para las pruebas API, prepara una base desechable llamada `blackmamba_gaming_test` en la misma instancia. La prueba de integración limpia sus tablas de demo.

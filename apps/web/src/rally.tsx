@@ -2,23 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { advance, draw, finish, newRun, offRoad } from "./rally-engine";
 import type { Controls } from "./rally-engine";
 import "./rally.css";
-
-const keys = new Map<string, keyof Controls>([
-  ["ArrowUp", "throttle"], ["KeyW", "throttle"],
-  ["ArrowDown", "brake"], ["KeyS", "brake"],
-  ["ArrowLeft", "left"], ["KeyA", "left"],
-  ["ArrowRight", "right"], ["KeyD", "right"],
-  ["Space", "drift"],
-]);
-const buttons = [
-  ["left", "Izquierda"], ["right", "Derecha"], ["drift", "Derrape"],
-  ["brake", "Freno"], ["throttle", "Acelerar"],
-] as const;
-function clock(seconds: number) {
-  const centiseconds = Math.round(seconds * 100);
-  const minutes = Math.floor(centiseconds / 6000);
-  return `${minutes}:${((centiseconds % 6000) / 100).toFixed(2).padStart(5, "0")}`;
-}
+import { buttons, clock, keys } from "./rally-controls";
+import { RallyOnline } from "./rally-online";
 
 function readBest() {
   try {
@@ -30,6 +15,18 @@ function readBest() {
 }
 
 export function Rally() {
+  const invite = new URLSearchParams(location.search).get("sala") ?? "";
+  const [online, setOnline] = useState(Boolean(invite));
+  return <>
+    <nav className="rally-modes" aria-label="Modo de juego">
+      <button type="button" aria-pressed={!online} onClick={() => setOnline(false)}>Contrarreloj</button>
+      <button type="button" aria-pressed={online} onClick={() => setOnline(true)}>Multijugador en línea</button>
+    </nav>
+    {online ? <RallyOnline invite={invite} /> : <RallySolo />}
+  </>;
+}
+
+function RallySolo() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const run = useRef(newRun());
   const keyboard = useRef(new Set<string>());

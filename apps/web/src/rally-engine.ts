@@ -33,7 +33,7 @@ export function advance(run: Run, input: Controls, dt = fixedStep) {
   run.finished = run.z >= finish;
 }
 
-export function draw(ctx: CanvasRenderingContext2D, run: Run) {
+export function draw(ctx: CanvasRenderingContext2D, run: Run, rivals: { name: string; run: Run }[] = []) {
   const w = ctx.canvas.width;
   const h = ctx.canvas.height;
   const horizon = h * 0.39;
@@ -113,6 +113,19 @@ export function draw(ctx: CanvasRenderingContext2D, run: Run) {
       ctx.fillStyle = "#ffd868";
       ctx.fillRect(left.x, left.y - a.scale * 4.7, right.x - left.x, a.scale * 1.2);
     }
+  }
+
+  for (const rival of rivals.filter(p => p.run.z > cameraZ + 4 && p.run.z < run.z + 180)
+    .sort((a, b) => b.run.z - a.run.z)) {
+    const { x, y, scale } = project(rival.run.z, rival.run.offset);
+    ctx.fillStyle = "#cb474c";
+    ctx.fillRect(x - scale * 0.85, y - scale * 0.8, scale * 1.7, scale * 0.8);
+    ctx.fillStyle = "#362637";
+    ctx.fillRect(x - scale * 0.55, y - scale * 1.2, scale * 1.1, scale * 0.5);
+    ctx.fillStyle = "#fff1e2";
+    ctx.textAlign = "center";
+    ctx.font = `${clamp(scale * 0.32, 10, 20)}px system-ui`;
+    ctx.fillText(rival.name, x, y - scale * 1.45);
   }
 
   ctx.save();

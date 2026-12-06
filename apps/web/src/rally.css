@@ -44,3 +44,11 @@
 @media (pointer: fine) { .rally-controls { display: none; } }
 
 .rally-warning { color: #ffd868; }
+.rally-modes { display: flex; gap: 0.5rem; max-width: 1040px; margin: 0.85rem auto 0; padding: 0 16px; }
+.rally-modes button[aria-pressed="true"] { border: 1px solid #9be2c7; color: #9be2c7; }
+.rally-lobby { display: grid; gap: 1rem; max-width: 480px; }
+.rally-lobby label { display: grid; gap: 0.4rem; }
+.rally-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.rally-ranking { padding-inline-start: 1.7rem; }
+.rally-ranking li { padding: 0.4rem 0.25rem; border-bottom: 1px solid #544239; }
+.rally-ranking strong { float: right; font-variant-numeric: tabular-nums; }
