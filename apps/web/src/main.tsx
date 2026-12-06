@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { api, roundLabel } from "./api";
 import "./style.css";
+import { Rally } from "./rally";
 
 type Profile = { user: string; admin: boolean };
 type Game = { id: string; name: string; category: string };
@@ -147,6 +148,10 @@ function App() {
       </section>}
       {view === "Catálogo" && !game && <section>
         <h1>Catálogo</h1>
+        <article className="card">
+          <p className="category">Carreras · Contrarreloj</p><h2>Mamba Rally</h2>
+          <a href="?juego=rally">Jugar Mamba Rally</a>
+        </article>
         {games.map(item => <article className="card" key={item.id}>
           <p className="category">{item.category}</p><h2>{item.name}</h2>
           <button className="primary" onClick={() => openGame(item)}>Ver juego</button>
@@ -209,4 +214,4 @@ function App() {
   </>;
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).get("juego") === "rally" ? <Rally /> : <App />);

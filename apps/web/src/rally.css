@@ -1,0 +1,46 @@
+.rally {
+  width: min(1040px, 100%);
+  margin: auto;
+  padding: clamp(12px, 3vw, 30px);
+  color: #ffeddd;
+}
+.rally a { color: #9be2c7; }
+.rally-heading, .rally-results {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.rally-heading { margin: 1.35rem 0 1rem; }
+.rally-heading h1 { font-size: clamp(2.25rem, 7vw, 4.4rem); line-height: 1; margin: 0; }
+.rally-heading p, .rally-help { color: #d9bca9; margin: 0.5rem 0; }
+.rally-stage { position: relative; border: 1px solid #89675c; background: #282b39; }
+.rally-stage canvas { display: block; width: 100%; height: auto; }
+.rally-stage canvas:focus-visible { outline: 2px solid #9be2c7; outline-offset: 2px; }
+.rally-hud {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem;
+  pointer-events: none;
+}
+.rally-hud span { background: #14151bea; padding: 0.3rem 0.55rem; font-variant-numeric: tabular-nums; }
+.rally-hud strong { color: #ffd868; }
+.rally-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #13141b70;
+}
+.rally-overlay h2 { margin: 0 0 0.6rem; }
+.rally-results { margin: 0.75rem 0; font-variant-numeric: tabular-nums; }
+.rally-controls { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.rally-controls button { flex: 1; min-height: 44px; touch-action: none; user-select: none; }
+.rally-controls button:active:not(:disabled) { background: #1c8275; }
+@media (pointer: fine) { .rally-controls { display: none; } }
+
+.rally-warning { color: #ffd868; }

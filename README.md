@@ -41,6 +41,19 @@ npm run dev
 
 Abre [la demo local](http://127.0.0.1:5173). En Perfil entra como `jugador` con `reflejos-demo`. Abre Mamba Reflex, completa las cinco rondas y consulta Créditos. Para ver las métricas, cierra sesión y entra como `admin` con `panel-demo`. Se emiten cinco créditos por partida completada, independientemente del resultado.
 
+## Mamba Rally
+
+Primera contrarreloj de BlackMamba Gaming. **Cañada del Cobre** es un tramo original
+de tierra de 1,35 km con parcial a mitad de recorrido y récord local por navegador.
+
+Desde `apps/web`, ejecuta `npm ci` y `npm run dev`. En el catálogo elige **Jugar
+Mamba Rally** o abre [el tramo directamente](http://127.0.0.1:5173/?juego=rally).
+El tramo se ejecuta en el navegador sin cuenta, API ni base de datos.
+
+Usa flechas o WASD para acelerar, frenar y girar. Espacio cambia el agarre para
+derrapar. En una pantalla táctil puedes mantener pulsados varios controles a la vez.
+El tiempo comienza al pulsar **Iniciar tramo**. Salirse del camino reduce la velocidad.
+
 ## Validación
 
 Para las pruebas API, prepara una base desechable llamada `blackmamba_gaming_test` en la misma instancia. La prueba de integración limpia sus tablas de demo.
