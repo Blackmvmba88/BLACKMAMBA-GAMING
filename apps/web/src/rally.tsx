@@ -5,6 +5,9 @@ import "./rally.css";
 import { createRallyScene } from "./rally-scene";
 import { buttons, clock, keys } from "./rally-controls";
 import { RallyOnline } from "./rally-online";
+import { RallyGarage } from "./rally-garage";
+import { loadBuild, saveBuild } from "./rally-build";
+import type { RallyBuild } from "./rally-build";
 
 function readBest() {
   try {
@@ -16,18 +19,26 @@ function readBest() {
 }
 
 export function Rally() {
-  const invite = new URLSearchParams(location.search).get("sala") ?? "";
-  const [online, setOnline] = useState(Boolean(invite));
+  const params = new URLSearchParams(location.search);
+  const invite = params.get("sala") ?? "";
+  const [mode, setMode] = useState(invite ? "online" : params.get("modo") === "garaje" ? "garage" : "solo");
+  const [build, setBuild] = useState(loadBuild);
+  function applyBuild(next: RallyBuild) {
+    setBuild(next);
+    saveBuild(next);
+  }
   return <>
     <nav className="rally-modes" aria-label="Modo de juego">
-      <button type="button" aria-pressed={!online} onClick={() => setOnline(false)}>Contrarreloj</button>
-      <button type="button" aria-pressed={online} onClick={() => setOnline(true)}>Multijugador en línea</button>
+      <button type="button" aria-pressed={mode === "solo"} onClick={() => setMode("solo")}>Contrarreloj</button>
+      <button type="button" aria-pressed={mode === "online"} onClick={() => setMode("online")}>Multijugador en línea</button>
+      <button type="button" aria-pressed={mode === "garage"} onClick={() => setMode("garage")}>Garaje 3D</button>
     </nav>
-    {online ? <RallyOnline invite={invite} /> : <RallySolo />}
+    {mode === "garage" ? <RallyGarage build={build} onChange={applyBuild} onDrive={() => setMode("solo")} />
+      : mode === "online" ? <RallyOnline invite={invite} build={build} /> : <RallySolo build={build} />}
   </>;
 }
 
-function RallySolo() {
+function RallySolo({ build }: { build: RallyBuild }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<ReturnType<typeof createRallyScene> | null>(null);
   const run = useRef(newRun());
@@ -39,10 +50,10 @@ function RallySolo() {
 
   useEffect(() => {
     if (!canvas.current) return;
-    const view = createRallyScene(canvas.current);
+    const view = createRallyScene(canvas.current, build);
     scene.current = view;
     return () => { view.dispose(); scene.current = null; };
-  }, []);
+  }, [build]);
 
   useEffect(() => {
     const clear = () => {

@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { validBuild } from "../src/rally-build.ts";
 import { advance, newRun } from "../src/rally-engine.ts";
 
 const rooms = new Map();
@@ -73,7 +74,7 @@ function snapshot(room, id, now) {
     host: room.players.values().next().value?.id,
     phase: phase(room, now),
     countdown: Math.max(0, Math.ceil((room.starts - now) / 1000)),
-    players: [...room.players.values()].map(({ id, name, run }) => ({ id, name, run })),
+    players: [...room.players.values()].map(({ id, name, run, build }) => ({ id, name, run, build })),
   };
 }
 
@@ -99,7 +100,7 @@ async function api(req, res, path) {
     if (!["lobby", "results"].includes(phase(room, now))) return json(res, 409, { error: "Hay una carrera en curso." });
     if (room.players.size >= maxPlayers) return json(res, 409, { error: "La sala está llena." });
     const key = token(18);
-    const player = { id: token(6), name, seen: now, run: newRun(), input: {} };
+    const player = { id: token(6), name, build: validBuild(data.build), seen: now, run: newRun(), input: {} };
     room.players.set(key, player);
     return json(res, 200, { key, room: snapshot(room, player.id, now) });
   }

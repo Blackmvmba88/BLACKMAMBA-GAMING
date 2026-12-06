@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { finish, newRun } from "./rally-engine";
 import type { Controls, Run } from "./rally-engine";
+import type { RallyBuild } from "./rally-build";
 import { createRallyScene } from "./rally-scene";
 import { buttons, clock, keys } from "./rally-controls";
 
-type Player = { id: string; name: string; run: Run };
+type Player = { id: string; name: string; run: Run; build: RallyBuild };
 type Room = {
   code: string; you: string; host: string; phase: "lobby" | "countdown" | "race" | "results";
   countdown: number; players: Player[];
@@ -28,7 +29,7 @@ async function request<T>(command: string, data: object, signal = AbortSignal.ti
   return result;
 }
 
-export function RallyOnline({ invite }: { invite: string }) {
+export function RallyOnline({ invite, build }: { invite: string; build: RallyBuild }) {
   const [name, setName] = useState("");
   const [code, setCode] = useState(invite);
   const [session, setSession] = useState<Session | null>(null);
@@ -94,7 +95,7 @@ export function RallyOnline({ invite }: { invite: string }) {
   useEffect(() => {
     if (!session) return;
     if (!canvas.current) return;
-    const view = createRallyScene(canvas.current);
+    const view = createRallyScene(canvas.current, build);
     let frame = 0;
     const render = (now: number) => {
       const { from, to, rivals, received } = display.current;
@@ -106,7 +107,7 @@ export function RallyOnline({ invite }: { invite: string }) {
     };
     frame = requestAnimationFrame(render);
     return () => { cancelAnimationFrame(frame); view.dispose(); };
-  }, [session]);
+  }, [build, session]);
 
   useEffect(() => {
     if (!playing) return;
@@ -139,7 +140,7 @@ export function RallyOnline({ invite }: { invite: string }) {
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
     const command = submitter instanceof HTMLButtonElement ? submitter.value : code ? "join" : "create";
     try {
-      const { key, room } = await request<{ key: string; room: Room }>(command, { name, code: code.trim().toUpperCase() });
+      const { key, room } = await request<{ key: string; room: Room }>(command, { name, code: code.trim().toUpperCase(), build });
       display.current = { from: newRun(), to: newRun(), rivals: [], received: 0 };
       setCopied(false);
       setConnectionLost(false);

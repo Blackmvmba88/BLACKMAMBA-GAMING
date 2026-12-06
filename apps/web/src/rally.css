@@ -53,3 +53,15 @@
 .rally-ranking li { padding: 0.4rem 0.25rem; border-bottom: 1px solid #544239; }
 .rally-ranking strong { float: right; font-variant-numeric: tabular-nums; }
 .rally-stage canvas { aspect-ratio: 16 / 9; }
+
+.garage-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 245px); gap: 1rem; }
+.garage-inspector canvas { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 630; background: #141b23; touch-action: none; }
+.garage-camera { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .55rem; }
+.garage-camera button { min-height: 42px; }
+.garage-parts { display: grid; align-content: start; gap: .65rem; }
+.garage-parts label { display: grid; gap: .2rem; color: #ffeddd; }
+.garage-parts select { width: 100%; padding: .53rem .6rem; border-radius: 6px; border: 1px solid #52605c; background: #1d2625; color: #ffeddd; }
+@media (max-width: 650px) {
+  .garage-layout { grid-template-columns: minmax(0, 1fr); }
+  .garage-inspector canvas { aspect-ratio: 5 / 4; }
+}

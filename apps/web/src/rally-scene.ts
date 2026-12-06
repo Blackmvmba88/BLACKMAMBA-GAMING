@@ -1,9 +1,12 @@
 import * as THREE from "three";
 import { center, draw, finish, roadWidth } from "./rally-engine";
 import type { Run } from "./rally-engine";
+import { createCar, disposeMeshes } from "./rally-car";
+import { stockBuild } from "./rally-build";
+import type { RallyBuild } from "./rally-build";
 
-type Rival = { id: string; name: string; run: Run };
-type Car = { body: THREE.Group; wheels: THREE.Group[] };
+type Rival = { id: string; name: string; run: Run; build?: RallyBuild };
+type Car = ReturnType<typeof createCar>;
 
 function material(color: number) {
   return new THREE.MeshStandardMaterial({ color, roughness: 0.88, flatShading: true });
@@ -27,62 +30,6 @@ function course(width: (z: number) => number, height: number, colors: number[]) 
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
-}
-
-function createCar(paint: number) {
-  const body = new THREE.Group();
-  const shell = material(paint);
-  const glass = material(0x203740);
-  const trim = material(0x24272b);
-  const gold = material(0xffc857);
-  const red = material(0xff4d45);
-  const alloy = material(0xb7c8c5);
-  const add = (w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material) => {
-    const part = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    part.position.set(x, y, z);
-    body.add(part);
-    return part;
-  };
-
-  add(1.88, 0.61, 3.82, 0, 0.69, 0, shell);
-  add(1.94, 0.17, 0.32, 0, 0.46, 1.8, trim);
-  add(1.91, 0.18, 0.27, 0, 0.49, -1.82, trim);
-  add(1.43, 0.48, 1.65, 0, 1.17, 0.09, glass);
-  add(1.48, 0.13, 1.57, 0, 1.46, 0.1, shell);
-  add(0.22, 0.018, 3.68, 0.39, 1.003, 0, gold);
-  add(0.22, 0.018, 1.54, 0.39, 1.528, 0.1, gold);
-  add(1.7, 0.1, 0.4, 0, 1.34, 1.62, shell);
-  for (const side of [-1, 1]) {
-    add(0.13, 0.28, 0.13, side * 0.58, 1.17, 1.61, trim);
-    add(0.42, 0.11, 0.06, side * 0.65, 0.82, 1.94, red);
-    add(0.42, 0.13, 0.04, side * 0.65, 0.83, -1.93, gold);
-    add(0.19, 0.1, 0.17, side * 0.85, 1.15, -0.48, shell);
-  }
-  add(0.35, 0.12, 0.05, 0, 0.63, 1.93, alloy);
-
-  const wheels = [];
-  const tireGeometry = new THREE.CylinderGeometry(0.39, 0.39, 0.29, 14).rotateZ(Math.PI / 2);
-  const hubGeometry = new THREE.CylinderGeometry(0.23, 0.23, 0.032, 10).rotateZ(Math.PI / 2);
-  for (const side of [-1, 1]) {
-    for (const axle of [-1.21, 1.23]) {
-      const pivot = new THREE.Group();
-      pivot.position.set(side * 0.9, 0.39, axle);
-      pivot.add(new THREE.Mesh(tireGeometry, trim));
-      const hub = new THREE.Mesh(hubGeometry, alloy);
-      hub.position.x = side * 0.154;
-      pivot.add(hub);
-      body.add(pivot);
-      wheels.push(pivot);
-    }
-  }
-
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 20),
-    new THREE.MeshBasicMaterial({ color: 0x492920, transparent: true, opacity: 0.42, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.scale.set(1.34, 2.25, 1);
-  shadow.position.y = 0.045;
-  body.add(shadow);
-  return { body, wheels };
 }
 
 function place(car: Car, run: Run, lane = 0) {
@@ -165,7 +112,7 @@ function decorate(scene: THREE.Scene) {
   }
 }
 
-export function createRallyScene(canvas: HTMLCanvasElement) {
+export function createRallyScene(canvas: HTMLCanvasElement, build = stockBuild) {
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -185,9 +132,8 @@ export function createRallyScene(canvas: HTMLCanvasElement) {
   sun.position.set(-70, 55, 25);
   scene.add(sun);
   decorate(scene);
-  const player = createCar(0x168976);
-  const others = Array.from({ length: 7 }, (_, i) => createCar(
-    [0xe24c46, 0xf2b946, 0x537bd5, 0xc86cab, 0xe87f4e, 0x9eae48, 0xdad5cf][i]));
+  const player = createCar(build);
+  const others = Array.from({ length: 7 }, () => createCar());
   scene.add(player.body, ...others.map(car => car.body));
   let width = 0;
   let height = 0;
@@ -207,7 +153,9 @@ export function createRallyScene(canvas: HTMLCanvasElement) {
       others.forEach((car, i) => {
         const rival = rivals[i];
         car.body.visible = Boolean(rival);
-        if (rival) place(car, rival.run, Math.max(0, 1 - rival.run.z / 12) * (i % 2 ? -1 : 1) * (2.2 + Math.floor(i / 2) * 1.1));
+        if (!rival) return;
+        car.update(rival.build ?? stockBuild);
+        place(car, rival.run, Math.max(0, 1 - rival.run.z / 12) * (i % 2 ? -1 : 1) * (2.2 + Math.floor(i / 2) * 1.1));
       });
       const heading = Math.atan2(center(run.z + 4) - center(run.z - 4), 8);
       const x = center(run.z) + run.offset;
@@ -216,16 +164,7 @@ export function createRallyScene(canvas: HTMLCanvasElement) {
       renderer.render(scene, camera);
     },
     dispose() {
-      const geometries = new Set<THREE.BufferGeometry>();
-      const materials = new Set<THREE.Material>();
-      scene.traverse(object => {
-        if (!(object instanceof THREE.Mesh)) return;
-        geometries.add(object.geometry);
-        for (const item of Array.isArray(object.material) ? object.material : [object.material]) materials.add(item);
-        if (object instanceof THREE.InstancedMesh) object.dispose();
-      });
-      geometries.forEach(geometry => geometry.dispose());
-      materials.forEach(item => item.dispose());
+      disposeMeshes(scene);
       renderer.dispose();
     },
   };

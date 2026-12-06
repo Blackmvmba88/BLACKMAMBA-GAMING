@@ -47,7 +47,8 @@ Primera contrarreloj de BlackMamba Gaming. **Cañada del Cobre** es un tramo ori
 de tierra de 1,35 km con parcial a mitad de recorrido y récord local por navegador.
 
 La escena usa geometría 3D original de Three.js para los autos, la pista y el
-paisaje. Las mallas se generan en `apps/web/src/rally-scene.ts`. El modo
+paisaje. Las mallas se generan en `apps/web/src/rally-scene.ts` y
+`apps/web/src/rally-car.ts`. El modo
 individual y el multijugador comparten la escena. En navegadores sin WebGL se
 utiliza la vista Canvas 2D.
 
@@ -58,6 +59,19 @@ El tramo se ejecuta en el navegador sin cuenta, API ni base de datos.
 Usa flechas o WASD para acelerar, frenar y girar. Espacio cambia el agarre para
 derrapar. En una pantalla táctil puedes mantener pulsados varios controles a la vez.
 El tiempo comienza al pulsar **Iniciar tramo**. Salirse del camino reduce la velocidad.
+
+### Garaje 3D
+
+En **Garaje 3D** puedes inspeccionar el hatchback Mamba Cobre 01 y el coupé
+Mamba Sierra 02 desde cualquier ángulo. Las vistas frontal, lateral, trasera
+e inferior son accesos directos. Las carrocerías comparten el chasis y los
+anclajes de las piezas de competición.
+
+Elige pintura, ruedas de grava o asfalto, alerón, faros auxiliares, cubre
+cárter y faldillas. El montaje cambia las mallas en la vista y se guarda en
+este navegador. Al crear o unirte a una sala, el servidor valida y comparte
+la configuración visual con los demás pilotos. Las piezas son cosméticas y
+todos los pilotos conservan la misma física de carrera.
 
 ### Multijugador en línea
 
