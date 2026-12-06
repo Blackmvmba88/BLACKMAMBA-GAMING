@@ -5,6 +5,25 @@ Una iniciativa de BlackMamba Corp para desarrollar videojuegos originales y tecn
 
 Genesis incluye un portal, cuentas sintéticas, Mamba Reflex, clasificación, historial de créditos y métricas administrativas. Los créditos son gratuitos, no comprables, no transferibles y sin valor monetario. Consulta la [propuesta original](docs/genesis.md) para conocer el modelo comercial y el roadmap completo.
 
+## Índice de juegos — catálogo Genesis (inventario inicial, 2026-12-06)
+
+Inspiración: plataforma de selección de juegos tipo arcade, con catálogo propio, categorías, fichas y lanzamiento desde una interfaz común. No se han ejecutado los juegos durante este inventario.
+
+| ID | Juego / experiencia | Repositorio | Evidencia y estado |
+| --- | --- | --- | --- |
+| GM-001 | Mamba Reflex | [BLACKMAMBA-GAMING](https://github.com/Blackmvmba88/BLACKMAMBA-GAMING) | Demo documentada; pendiente de prueba actual |
+| GM-002 | Sudoku Galáctico | [sudoku-galctico](https://github.com/Blackmvmba88/sudoku-galctico) | PRD y estructura web; verificar implementación |
+| GM-003 | Sudoku (edición cognitiva) | [Sudoku](https://github.com/Blackmvmba88/Sudoku) | Código React con tablero, sesiones y estadísticas; verificar ejecución y relación con GM-002 |
+| GM-004 | MambaHero | [Rockhero](https://github.com/Blackmvmba88/Rockhero) | Simulador musical educativo documentado; Python y web |
+| GM-005 | Vocal Rhythm Game | [videojuegoGH](https://github.com/Blackmvmba88/videojuegoGH) | Prototipo de canto, MIDI, puntuación y detección de afinación |
+| GM-006 | Avion | [Avion](https://github.com/Blackmvmba88/Avion) | Simulador de vuelo Three.js documentado |
+| GM-007 | Avion Unity | [Avion-Unity](https://github.com/Blackmvmba88/Avion-Unity) | Edición Unity del mismo proyecto; mantener vínculo con GM-006 |
+| GM-008 | Vuelo / Multiverso Mamba | [vuelo](https://github.com/Blackmvmba88/vuelo) | Framework de experiencias 3D Unity WebGL; verificar módulos jugables |
+
+**Activos y herramientas relacionadas, no juegos independientes:** [BLACKMAMBA-F1](https://github.com/Blackmvmba88/BLACKMAMBA-F1) (CAD y experimentación CFD), [mamba-engine](https://github.com/Blackmvmba88/mamba-engine) (ingeniería de motor), [msfs-match-loop-cache](https://github.com/Blackmvmba88/msfs-match-loop-cache) (utilidad para cloud gaming de terceros). El proyecto urban-fortnight es un gestor de metadatos de audio, no un videojuego.
+
+**Integración propuesta:** ficha por título con identificador estable, género, versión, repositorio, licencia, capturas, controles, plataforma, método de lanzamiento, requisitos y estado de pruebas. Usar adaptadores web y Unity según corresponda, sin fusionar historiales ni copiar código innecesariamente. Revisar derechos y licencias antes de distribución. Los juegos futuros del roadmap no se contabilizan como existentes. Inventario parcial: faltan revisar repositorios restantes, ramas, copias locales y USB; ningún título queda certificado por esta revisión documental.
+
 ## Universo Genesis — roadmap creativo (propuesto)
 
 Prioridad actual: diversión, piezas 3D, movimiento, física arcade y acabado audiovisual. Genesis v0.1 conserva el portal y Mamba Reflex. Los siguientes módulos son propuestas, no implementaciones verificadas.
