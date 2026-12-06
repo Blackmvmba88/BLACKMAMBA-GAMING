@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { api, roundLabel } from "./api";
 import "./style.css";
-import { Rally } from "./rally";
+
+const Rally = lazy(() => import("./rally").then(({ Rally }) => ({ default: Rally })));
 
 type Profile = { user: string; admin: boolean };
 type Game = { id: string; name: string; category: string };
@@ -214,4 +215,7 @@ function App() {
   </>;
 }
 
-createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).get("juego") === "rally" ? <Rally /> : <App />);
+const playRally = new URLSearchParams(location.search).get("juego") === "rally";
+createRoot(document.getElementById("root")!).render(
+  playRally ? <Suspense fallback={<p>Cargando Mamba Rally…</p>}><Rally /></Suspense> : <App />,
+);

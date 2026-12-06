@@ -1,8 +1,8 @@
 export const finish = 1350;
 const fixedStep = 1 / 120;
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
-const center = (z: number) => 43 * Math.sin(z / 62) + 62 * Math.sin(z / 125);
-const roadWidth = (z: number) => z > 480 && z < 760 ? 6 : 7;
+export const center = (z: number) => 43 * Math.sin(z / 62) + 62 * Math.sin(z / 125);
+export const roadWidth = (z: number) => z > 480 && z < 760 ? 6 : 7;
 const light = (z: number) => Math.floor(z / 10) % 2 === 0;
 
 export const offRoad = (run: Run) => Math.abs(run.offset) > roadWidth(run.z);

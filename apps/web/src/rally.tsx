@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { advance, draw, finish, newRun, offRoad } from "./rally-engine";
+import { advance, finish, newRun, offRoad } from "./rally-engine";
 import type { Controls } from "./rally-engine";
 import "./rally.css";
+import { createRallyScene } from "./rally-scene";
 import { buttons, clock, keys } from "./rally-controls";
 import { RallyOnline } from "./rally-online";
 
@@ -28,6 +29,7 @@ export function Rally() {
 
 function RallySolo() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<ReturnType<typeof createRallyScene> | null>(null);
   const run = useRef(newRun());
   const keyboard = useRef(new Set<string>());
   const touch = useRef(new Map<number, keyof Controls>());
@@ -36,8 +38,13 @@ function RallySolo() {
   const [best, setBest] = useState(readBest);
 
   useEffect(() => {
-    const ctx = canvas.current?.getContext("2d");
-    if (!ctx) return;
+    if (!canvas.current) return;
+    const view = createRallyScene(canvas.current);
+    scene.current = view;
+    return () => { view.dispose(); scene.current = null; };
+  }, []);
+
+  useEffect(() => {
     const clear = () => {
       keyboard.current.clear();
       touch.current.clear();
@@ -89,7 +96,7 @@ function RallySolo() {
       } else {
         accumulated = 0;
       }
-      draw(ctx, run.current);
+      scene.current?.render(run.current);
       if (status === "driving" && !run.current.finished) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);

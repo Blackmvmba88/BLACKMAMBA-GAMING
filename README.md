@@ -46,6 +46,11 @@ Abre [la demo local](http://127.0.0.1:5173). En Perfil entra como `jugador` con 
 Primera contrarreloj de BlackMamba Gaming. **Cañada del Cobre** es un tramo original
 de tierra de 1,35 km con parcial a mitad de recorrido y récord local por navegador.
 
+La escena usa geometría 3D original de Three.js para los autos, la pista y el
+paisaje. Las mallas se generan en `apps/web/src/rally-scene.ts`. El modo
+individual y el multijugador comparten la escena. En navegadores sin WebGL se
+utiliza la vista Canvas 2D.
+
 Desde `apps/web`, ejecuta `npm ci` y `npm run dev`. En el catálogo elige **Jugar
 Mamba Rally** o abre [el tramo directamente](http://127.0.0.1:5173/?juego=rally).
 El tramo se ejecuta en el navegador sin cuenta, API ni base de datos.

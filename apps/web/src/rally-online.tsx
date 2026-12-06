@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { draw, finish, newRun } from "./rally-engine";
+import { finish, newRun } from "./rally-engine";
 import type { Controls, Run } from "./rally-engine";
+import { createRallyScene } from "./rally-scene";
 import { buttons, clock, keys } from "./rally-controls";
 
 type Player = { id: string; name: string; run: Run };
@@ -92,19 +93,19 @@ export function RallyOnline({ invite }: { invite: string }) {
 
   useEffect(() => {
     if (!session) return;
-    const ctx = canvas.current?.getContext("2d");
-    if (!ctx) return;
+    if (!canvas.current) return;
+    const view = createRallyScene(canvas.current);
     let frame = 0;
     const render = (now: number) => {
       const { from, to, rivals, received } = display.current;
       const blend = Math.max(0, Math.min(1, (now - received) / 95));
-      draw(ctx, { ...to, z: from.z + (to.z - from.z) * blend,
+      view.render({ ...to, z: from.z + (to.z - from.z) * blend,
         lateral: from.lateral + (to.lateral - from.lateral) * blend,
         offset: from.offset + (to.offset - from.offset) * blend }, rivals);
       frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(frame);
+    return () => { cancelAnimationFrame(frame); view.dispose(); };
   }, [session]);
 
   useEffect(() => {
